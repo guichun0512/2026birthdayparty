@@ -13,6 +13,7 @@
             --coffee-brown: #5C4033;
             --latte-beige: #D2B48C;
             --off-white: #F9F7F2;
+            --gold: #FFD700;
         }
 
         body {
@@ -20,13 +21,21 @@
             color: var(--off-white);
             font-family: 'Noto Sans TC', sans-serif;
             margin: 0; padding: 0; overflow-x: hidden;
+            scroll-behavior: smooth;
         }
 
+        /* 潮感背景與載入動畫 */
         .hero {
-            padding: 80px 20px 40px;
+            padding: 100px 20px 60px;
             text-align: left;
             position: relative;
             background: linear-gradient(180deg, rgba(27,38,30,0) 0%, rgba(27,38,30,1) 100%);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .hero h1 {
@@ -37,131 +46,104 @@
             color: var(--latte-beige);
             text-transform: uppercase;
             letter-spacing: -2px;
+            text-shadow: 2px 2px 0px var(--coffee-brown);
         }
 
         .hero p {
             font-weight: 700;
             font-size: 1.2rem;
-            margin-top: 10px;
+            margin-top: 15px;
             color: var(--sage-green);
         }
 
-        /* 音樂播放器按鈕 */
+        /* 浪漫開關動態 */
         #music-control {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: var(--latte-beige);
-            color: var(--deep-green);
-            width: 50px; height: 50px;
-            border-radius: 50%;
+            position: fixed; bottom: 30px; right: 30px; z-index: 1000;
+            background: var(--latte-beige); color: var(--deep-green);
+            width: 60px; height: 60px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            font-size: 20px;
-            transition: 0.3s;
+            cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            font-size: 24px; transition: all 0.3s;
         }
-        #music-control.playing { animation: pulse 2s infinite; }
-        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
-
-        .content-wrap {
-            padding: 20px;
-            max-width: 800px;
-            margin: 0 auto;
+        #music-control.playing { animation: musicPulse 2s infinite; background: white; }
+        @keyframes musicPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0.7); }
+            70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(255,255,255,0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,255,255,0); }
         }
 
+        .content-wrap { padding: 20px; max-width: 800px; margin: 0 auto; }
+
+        /* 區塊進入感 */
         .section-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--sage-green);
-            padding: 25px;
-            margin-bottom: 30px;
-            border-radius: 2px;
-            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(125, 140, 122, 0.3);
+            padding: 30px; margin-bottom: 30px; border-radius: 4px;
+            transition: all 0.4s;
         }
+        .section-box:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--latte-beige); }
 
-        /* 開場白置中 */
-        .intro-box { text-align: center; }
+        .intro-box { text-align: center; border: 1px solid var(--latte-beige); padding: 40px 20px; }
 
         .section-title {
-            font-family: 'Black Han Sans', sans-serif;
-            font-size: 1.5rem;
-            color: var(--latte-beige);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
+            font-family: 'Black Han Sans', sans-serif; font-size: 1.6rem;
+            color: var(--latte-beige); margin-bottom: 20px;
+            display: flex; align-items: center;
         }
-
-        .section-title i { margin-right: 12px; font-size: 1.3rem; }
+        .section-title i { margin-right: 12px; }
 
         .dress-code {
-            background: var(--latte-beige);
-            color: var(--deep-green);
-            padding: 25px;
-            font-weight: 900;
-            transform: rotate(-1deg);
-            margin: 20px 0;
+            background: var(--latte-beige); color: var(--deep-green);
+            padding: 30px; font-weight: 900; transform: rotate(-0.5deg);
+            margin: 40px 0; box-shadow: 10px 10px 0px var(--coffee-brown);
         }
 
         .pay-box {
-            background: #fdfdfd;
-            color: #222;
-            padding: 20px;
-            font-family: 'Courier New', Courier, monospace;
-            border-left: 10px solid var(--coffee-brown);
-            margin: 15px 0;
+            background: #ffffff; color: #1a1a1a; padding: 25px;
+            font-family: 'Courier New', monospace; border-left: 10px solid var(--coffee-brown);
+            margin: 20px 0; font-size: 1.1rem;
         }
 
-        /* 醒目支付提醒 */
+        /* 醒目支付提醒優化 */
         .pay-remind {
-            background-color: rgba(210, 180, 140, 0.2);
-            border: 2px dashed var(--latte-beige);
-            padding: 15px;
-            margin-top: 15px;
-            font-size: 1.1rem;
-            font-weight: 900;
-            color: #FFD700; /* 金黃色標註 */
-            text-align: center;
+            background-color: rgba(255, 215, 0, 0.1);
+            border: 2px dashed var(--gold);
+            padding: 20px; margin-top: 20px;
+            font-size: 1.2rem; font-weight: 900;
+            color: var(--gold); text-align: center;
+            animation: textGlow 2s ease-in-out infinite alternate;
         }
+        @keyframes textGlow { from { text-shadow: 0 0 2px var(--gold); } to { text-shadow: 0 0 10px var(--gold); } }
 
-        .rules-list {
-            list-style: none;
-            padding: 0;
-        }
+        .rules-list { list-style: none; padding: 0; }
+        .rules-list li { margin-bottom: 18px; padding-left: 35px; position: relative; line-height: 1.6; }
+        .rules-list li i { position: absolute; left: 0; color: var(--latte-beige); top: 3px; }
 
-        .rules-list li {
-            margin-bottom: 15px;
-            padding-left: 30px;
-            position: relative;
-        }
-
-        /* 對應 Emoji 的 List Style */
-        .rules-list li i {
-            position: absolute;
-            left: 0;
-            color: var(--latte-beige);
-            font-size: 1.1rem;
-        }
-
+        /* 按鈕酷炫動態 */
         .cta-btn {
-            display: block;
-            background: var(--latte-beige);
-            color: var(--deep-green);
-            text-align: center;
-            padding: 20px;
-            font-weight: 900;
-            text-decoration: none;
-            font-size: 1.5rem;
-            margin-top: 40px;
-            transition: 0.3s;
+            display: block; background: var(--latte-beige); color: var(--deep-green);
+            text-align: center; padding: 25px; font-weight: 900;
+            text-decoration: none; font-size: 1.6rem; margin-top: 50px;
+            transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .cta-btn::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg); transition: 0.5s;
+        }
+        .cta-btn:hover::after { left: 100%; }
+        .cta-btn:hover { background: white; transform: translateY(-5px); }
+
+        .job-shoutout {
+            font-size: 0.95rem; color: var(--sage-green); text-align: center;
+            margin: 60px 0; letter-spacing: 1px;
         }
 
-        @media (max-width: 600px) { .hero h1 { font-size: 2.8rem; } }
+        @media (max-width: 600px) { .hero h1 { font-size: 3rem; } }
     </style>
 </head>
 <body>
 
-    <!-- YouTube 隱形播放器 (拼一個浪漫) -->
     <div id="player" style="display:none"></div>
     <div id="music-control" onclick="toggleMusic()">
         <i class="fa-solid fa-music"></i>
@@ -173,38 +155,36 @@
     </div>
 
     <div class="content-wrap">
-        <!-- 1. 開場白置中 -->
         <div class="section-box intro-box">
             <p>先謝謝大家願意來陪我過生日、慶祝離職！愛各位！❤️</p>
-            <p style="color: var(--latte-beige);">*我還沒有找到新工作，不要再問了🥲 如果各位願意，歡迎一人留言一個適合我的職缺給我 (*¯︶¯*)</p>
+            <p style="color: var(--latte-beige); font-size: 0.95rem;">*我還沒有找到新工作，不要再問了🥲 如果各位願意，歡迎一人留言一個適合我的職缺給我 (*¯︶¯*)</p>
         </div>
 
         <div class="section-box">
             <div class="section-title"><i class="fa-solid fa-clock"></i> 時間</div>
             <p><strong>5/16（六）20:00 正式開始</strong></p>
             <p>🉑 遲到早退 (先跟我說一聲，要切蛋糕+拍大合照！)<br>
-               🉑 早點到（19:00 應該會有人在）(徵求採買志工，否則我會情勒某些人嘻嘻)</p>
+               🉑 早點到 (19:00左右) (徵求採買志工，否則我會情勒某些人嘻嘻)</p>
         </div>
 
         <div class="section-box">
             <div class="section-title"><i class="fa-solid fa-map-location-dot"></i> 地點</div>
             <p><strong>台北市中正區南陽街56號2樓</strong><br>
                (北車老地方 Airbnb，「有人煮麵」店樓上，左邊雕花門入口)</p>
-            <a href="https://maps.app.goo.gl/5pBUKyN7ahGhvHdC8" style="color:var(--latte-beige); font-weight: bold;">[ 點我看地圖 ]</a>
+            <a href="https://maps.app.goo.gl/5pBUKyN7ahGhvHdC8" target="_blank" style="color:var(--latte-beige); font-weight: bold; text-decoration: none;">[ 點我查看 GOOGLE MAP ]</a>
         </div>
 
         <div class="dress-code">
-            <div class="section-title" style="color: var(--deep-green); margin-bottom: 5px;">
-                <i class="fa-solid fa-shirt"></i> DRESS CODE：森林與拿鐵
+            <div class="section-title" style="color: var(--deep-green); margin-bottom: 10px;">
+                <i class="fa-solid fa-shirt"></i> DRESS CODE：森林與拿鐵 🌲☕️
             </div>
             要有「綠色 (e.g.墨綠、軍綠、鼠尾草綠)」或「咖啡大地色 (e.g.米色、深咖、淺咖)」！
-            <div style="margin-top: 15px; text-align: center;">
-                <img src="partydresscode.png" alt="Dress Code 色票圖" style="width: 100%; border-radius: 5px; border: 2px solid var(--deep-green);">
+            <div style="margin-top: 20px; text-align: center;">
+                <img src="partydresscode.png" alt="Dress Code 色票圖" style="width: 100%; border-radius: 2px; border: 3px solid var(--deep-green); box-shadow: 5px 5px 0px var(--coffee-brown);">
             </div>
-            <small style="display: block; margin-top: 10px;">※ 沒穿ㄉ會請你自罰一杯🥃</small>
+            <small style="display: block; margin-top: 15px; font-weight: bold;">※ 沒穿ㄉ會請你自罰一杯🥃</small>
         </div>
 
-        <!-- 2. 費用區補回 Emoji + 醒目提醒 -->
         <div class="section-box">
             <div class="section-title"><i class="fa-solid fa-money-bill-transfer"></i> 💰 費用</div>
             <p>門票費用：$1,000</p>
@@ -223,16 +203,15 @@
             <p><strong>關於加人：</strong><br>
                如果有現在群組以外的人要來，再幫我邀進群組 + 跟我說一下！</p>
             <p><strong>關於異動：</strong><br>
-               如果你不能來了我會難過一下下但不會走心，請跟我說 + 退出群組，好讓我可以準確計算人數！</p>
+               如果你不能來了我會難過一下下但不會走心，請跟我說 + 退出群組，好讓我準確計算人數！</p>
         </div>
 
-        <!-- 3. 食宿攻略補回對應 Emoji -->
         <div class="section-box">
             <div class="section-title"><i class="fa-solid fa-utensils"></i> 食宿攻略</div>
             <ul class="rules-list">
                 <li><i class="fa-solid fa-pizza-slice"></i> <strong>食物：</strong>準備了想吃的好市多系列 (烤雞/披薩/牛肉捲/壽司/沙拉) + 麥當勞雞塊薯條！</li>
                 <li><i class="fa-solid fa-wine-glass"></i> <strong>酒水：</strong>溫馨局！約 5-6 瓶烈酒 + 啤酒妹酒 + 少量無酒精。手下留情，別讓我睡著😻。</li>
-                <li><i class="fa-solid fa-bed"></i> <strong>過夜：</strong>床我自己要睡，大家睡木地板 (有棉被&枕頭/毛巾/吹風機)。歡迎一起場復😍。</li>
+                <li><i class="fa-solid fa-bed"></i> <strong>過夜：</strong>床我自己睡，大家睡木地板 (有棉被/毛巾/吹風機)。歡迎一起場復😍。</li>
             </ul>
         </div>
 
@@ -244,7 +223,16 @@
             </ul>
         </div>
 
-        <a href="https://line.me/ti/g/E75cnYhDUT" class="cta-btn">趕快 PAY & 加入群組</a>
+        <div class="job-shoutout">
+            希望大家開心來玩，喝得開心唱得開心！<br>
+            歡迎留下好玩的故事，讓我難忘的畫面 ><
+        </div>
+
+        <a href="https://line.me/ti/g/E75cnYhDUT" target="_blank" rel="noopener noreferrer" class="cta-btn">趕快 PAY & 加入群組</a>
+    </div>
+
+    <div style="text-align: center; padding-bottom: 80px; opacity: 0.5; font-size: 0.8rem; letter-spacing: 2px;">
+        © 2026 YANG GUI RESIGNATION AND BIRTHDAY PARTY.
     </div>
 
     <script src="https://www.youtube.com/iframe_api"></script>
@@ -253,7 +241,7 @@
         function onYouTubeIframeAPIReady() {
             player = new YT.Player('player', {
                 height: '0', width: '0',
-                videoId: 'lwqAdR4Y8lE', // PIZZALI - 拼一個浪漫
+                videoId: 'lwqAdR4Y8lE',
                 playerVars: { 'autoplay': 0, 'loop': 1, 'playlist': 'lwqAdR4Y8lE' }
             });
         }
